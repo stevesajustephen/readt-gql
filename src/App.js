@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { Route, Routes } from "react-router-dom";
+import "./App.css";
+import CharacterList from "./pages/CharacterList";
+import Character from "./pages/Character";
+import Search from "./pages/Search";
+import { Link } from "react-router-dom";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <h1 className="App">Rick & Morty</h1>
+      <div className="App">
+        <Link to="/search">
+          <h2 style={{ margin: "20px" }}>Search Page</h2>
+        </Link>
+        <Routes>
+          <Route path="/" element={<CharacterList />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="/character/:id" element={<Character />} />
+        </Routes>
+      </div>
+    </>
   );
 }
 

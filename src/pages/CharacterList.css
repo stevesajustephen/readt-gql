@@ -1,0 +1,10 @@
+.character_info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    
+}
+
+.each_item{
+    margin-bottom: 50px;
+}
